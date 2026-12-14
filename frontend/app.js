@@ -1,12 +1,26 @@
 const API_BASE = "http://127.0.0.1:5000/api";
 
-let currentUser = JSON.parse(localStorage.getItem("aktivu_user") || "null");
+// Daftar view yang valid untuk navigasi SPA + sinkronisasi URL hash
+const VALID_VIEWS = ["beranda", "kegiatan-saya", "admin", "anggota", "login", "register"];
+const DEFAULT_VIEW = "beranda";
+
+let currentUser = loadStoredUser();
 
 // ==============================================================================
 // UTILITAS UI & HTTP HELPER
 // ==============================================================================
+function loadStoredUser() {
+  try {
+    return JSON.parse(localStorage.getItem("aktivu_user") || "null");
+  } catch (err) {
+    // Data localStorage rusak / tidak dapat diakses -> anggap belum login
+    return null;
+  }
+}
+
 function showToast(message) {
   const toast = document.getElementById("toast");
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 3000);
@@ -24,7 +38,32 @@ async function apiRequest(path, options = {}) {
   return payload;
 }
 
-function navigate(viewId) {
+// ==============================================================================
+// NAVIGASI SPA + SINKRONISASI URL HASH (#beranda, #anggota, dst.)
+// ==============================================================================
+function getViewFromHash() {
+  const hash = decodeURIComponent(window.location.hash.replace(/^#\/?/, "")).trim();
+  return VALID_VIEWS.includes(hash) ? hash : DEFAULT_VIEW;
+}
+
+function syncHash(viewId, replace = false) {
+  const newHash = `#${viewId}`;
+  if (window.location.hash === newHash) return;
+  try {
+    if (replace) {
+      history.replaceState(null, "", newHash);
+    } else {
+      history.pushState(null, "", newHash);
+    }
+  } catch (err) {
+    // Fallback untuk lingkungan yang membatasi History API
+    window.location.hash = newHash;
+  }
+}
+
+function navigate(viewId, options = {}) {
+  if (!VALID_VIEWS.includes(viewId)) viewId = DEFAULT_VIEW;
+
   document.querySelectorAll(".view-section").forEach((el) => el.classList.remove("active"));
   document.querySelectorAll(".nav-link").forEach((el) => el.classList.remove("active"));
 
@@ -34,10 +73,19 @@ function navigate(viewId) {
   const activeBtn = document.querySelector(`.nav-link[data-view="${viewId}"]`);
   if (activeBtn) activeBtn.classList.add("active");
 
+  syncHash(viewId, options.replace === true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
   if (viewId === "beranda") loadKegiatan();
   if (viewId === "kegiatan-saya") loadSavedKegiatan();
   if (viewId === "admin") loadAdminDashboard();
+  // View "anggota", "login", dan "register" bersifat statis (tidak butuh backend)
 }
+
+// Tombol Back/Forward browser & perubahan hash manual pada URL
+window.addEventListener("hashchange", () => {
+  navigate(getViewFromHash(), { replace: true });
+});
 
 function renderAuthNav() {
   const nav = document.getElementById("nav-actions");
@@ -211,7 +259,9 @@ async function loadSavedKegiatan() {
       )
       .join("");
   } catch (err) {
-    showToast(err.message);
+    document.getElementById("summary-stats").innerHTML = "";
+    document.getElementById("saved-table-body").innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Backend Flask offline — data kegiatan tersimpan belum dapat dimuat.</td></tr>`;
+    showToast(err.message === "Failed to fetch" ? "Backend Flask sedang offline." : err.message);
   }
 }
 
@@ -235,8 +285,8 @@ async function loadAdminDashboard() {
     const savedBody = document.getElementById("admin-saved-body");
     savedBody.innerHTML = savedRes.data.length
       ? savedRes.data
-          .map(
-            (s) => `
+        .map(
+          (s) => `
         <tr>
           <td><code>${s.saved_id}</code></td>
           <td>${s.mahasiswa_nama} (${s.nim})</td>
@@ -249,8 +299,8 @@ async function loadAdminDashboard() {
           </td>
         </tr>
       `
-          )
-          .join("")
+        )
+        .join("")
       : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Belum ada pengajuan mahasiswa.</td></tr>`;
 
     const kegBody = document.getElementById("admin-kegiatan-body");
@@ -268,6 +318,8 @@ async function loadAdminDashboard() {
       )
       .join("");
   } catch (err) {
+    document.getElementById("admin-saved-body").innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Backend Flask offline — data klaim belum dapat dimuat.</td></tr>`;
+    document.getElementById("admin-kegiatan-body").innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Backend Flask offline — katalog kegiatan belum dapat dimuat.</td></tr>`;
     showToast("Gagal memuat data admin. Pastikan backend Flask berjalan.");
   }
 }
@@ -337,7 +389,7 @@ async function handleLogin(event) {
     showToast(`Selamat datang, ${currentUser.nama}!`);
     navigate(currentUser.role === "admin" ? "admin" : "kegiatan-saya");
   } catch (err) {
-    showToast(err.message);
+    showToast(err.message === "Failed to fetch" ? "Backend Flask sedang offline. Login belum dapat diproses." : err.message);
   }
 }
 
@@ -361,13 +413,17 @@ async function handleRegister(event) {
     showToast("Akun berhasil dibuat & otomatis login!");
     navigate("beranda");
   } catch (err) {
-    showToast(err.message);
+    showToast(err.message === "Failed to fetch" ? "Backend Flask sedang offline. Pendaftaran belum dapat diproses." : err.message);
   }
 }
 
 function handleLogout() {
   currentUser = null;
-  localStorage.removeItem("aktivu_user");
+  try {
+    localStorage.removeItem("aktivu_user");
+  } catch (err) {
+    // abaikan jika localStorage tidak tersedia
+  }
   renderAuthNav();
   showToast("Kamu telah keluar dari akun.");
   navigate("beranda");
@@ -377,5 +433,6 @@ function handleLogout() {
 document.addEventListener("DOMContentLoaded", () => {
   renderAuthNav();
   checkApiHealth();
-  loadKegiatan();
+  // Buka view sesuai URL hash (mis. /#anggota) saat pertama kali dimuat / di-refresh
+  navigate(getViewFromHash(), { replace: true });
 });
