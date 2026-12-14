@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AktivU — Portal Kegiatan TAK & Simulasi IKK</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- NAVBAR -->
   <header class="navbar">
@@ -18,6 +20,7 @@
       <button class="nav-link active" data-view="beranda" onclick="navigate('beranda')">Beranda</button>
       <button class="nav-link" data-view="kegiatan-saya" onclick="navigate('kegiatan-saya')">Kegiatan Saya</button>
       <button class="nav-link" data-view="admin" onclick="navigate('admin')">Dashboard Admin</button>
+      <button class="nav-link" data-view="anggota" onclick="navigate('anggota')">Profil Anggota</button>
     </nav>
 
     <div class="nav-actions" id="nav-actions">
@@ -31,10 +34,12 @@
     <section id="view-beranda" class="view-section active">
       <div class="hero">
         <h1>Temukan kegiatan yang cocok untuk TAK kamu</h1>
-        <p>Satu tempat untuk mencari kegiatan TAK, menyimpan rencana keaktifan, dan memantau simulasi IKK via HTTP REST API.</p>
+        <p>Satu tempat untuk mencari kegiatan TAK, menyimpan rencana keaktifan, dan memantau simulasi IKK via HTTP REST
+          API.</p>
         <form class="search-bar" onsubmit="event.preventDefault(); loadKegiatan();">
           <input type="text" id="search-input" placeholder="Cari kegiatan, penyelenggara, atau kata kunci..." />
-          <button type="submit" class="btn btn-outline" style="background:#14171c;border-color:#fff;">Cari Kegiatan</button>
+          <button type="submit" class="btn btn-outline" style="background:#14171c;border-color:#fff;">Cari
+            Kegiatan</button>
         </form>
       </div>
 
@@ -95,7 +100,8 @@
       <div class="section-header">
         <div>
           <h2>Kegiatan Saya &amp; Simulasi TAK</h2>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Daftar kegiatan yang kamu simpan beserta ringkasan poin TAK &amp; IKK.</p>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Daftar kegiatan yang kamu simpan beserta ringkasan poin
+            TAK &amp; IKK.</p>
         </div>
       </div>
 
@@ -133,7 +139,8 @@
       <div class="section-header">
         <div>
           <h2>Dashboard Admin Kemahasiswaan</h2>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Kelola katalog kegiatan TAK (POST/DELETE HTTP) &amp; verifikasi klaim mahasiswa (PUT HTTP).</p>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Kelola katalog kegiatan TAK (POST/DELETE HTTP) &amp;
+            verifikasi klaim mahasiswa (PUT HTTP).</p>
         </div>
       </div>
 
@@ -212,7 +219,256 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: LOGIN ==================== -->
+    <!-- ==================== VIEW 4: PROFIL ANGGOTA ==================== -->
+    <section id="view-anggota" class="view-section">
+      <!-- Banner Kelompok -->
+      <div class="team-hero">
+        <div class="team-hero-main">
+          <div class="team-logo">SK</div>
+          <div class="team-hero-text">
+            <span class="team-eyebrow">Profil Kelompok</span>
+            <h1>Kelompok SOKIN</h1>
+            <p>Tim pengembang AktivU — portal kegiatan TAK &amp; simulasi IKK dengan front-end statis yang di-deploy
+              pada PaaS Vercel dan REST API berbasis Flask.</p>
+            <div class="team-chips">
+              <span class="team-chip">Kelas IF-48-10</span>
+              <span class="team-chip">S1 Informatika</span>
+              <span class="team-chip">CAK3EAB3</span>
+              <span class="team-chip">Universitas Telkom 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik Tim -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Jumlah Anggota</div>
+          <div class="stat-value">4</div>
+          <div class="stat-sub">Mahasiswa S1 Informatika</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Rata-rata Kontribusi</div>
+          <div class="stat-value">100%</div>
+          <div class="stat-sub">Seluruh anggota berkontribusi penuh</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Kelas</div>
+          <div class="stat-value">IF-48-10</div>
+          <div class="stat-sub">Fakultas Informatika</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Deployment Front-End</div>
+          <div class="stat-value">Vercel</div>
+          <div class="stat-sub">Platform as a Service (PaaS)</div>
+        </div>
+      </div>
+
+      <!-- Identitas Kelompok -->
+      <div class="filter-box">
+        <h2>Identitas Kelompok</h2>
+        <dl class="identity-grid">
+          <div class="identity-item">
+            <dt>Nama Kelompok</dt>
+            <dd>SOKIN</dd>
+          </div>
+          <div class="identity-item">
+            <dt>Kelas</dt>
+            <dd>IF-48-10</dd>
+          </div>
+          <div class="identity-item">
+            <dt>Program Studi</dt>
+            <dd>S1 Informatika</dd>
+          </div>
+          <div class="identity-item">
+            <dt>Fakultas</dt>
+            <dd>Fakultas Informatika</dd>
+          </div>
+          <div class="identity-item">
+            <dt>Universitas / Tahun</dt>
+            <dd>Universitas Telkom (2026)</dd>
+          </div>
+          <div class="identity-item">
+            <dt>Mata Kuliah</dt>
+            <dd>CAK3EAB3 — Komputasi Awan dan Terdistribusi</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Kartu Anggota -->
+      <div class="section-header">
+        <h2>Daftar Anggota</h2>
+        <span class="count-badge">4 anggota</span>
+      </div>
+
+      <div class="member-grid">
+        <article class="member-card">
+          <div class="member-top">
+            <div class="member-avatar">CW</div>
+            <span class="member-number">Anggota 1</span>
+          </div>
+          <h3 class="member-name">Chandra Widhari Agung Kusuma</h3>
+          <dl class="member-details">
+            <div>
+              <dt>NIM</dt>
+              <dd><code>103012400101</code></dd>
+            </div>
+            <div>
+              <dt>Program Studi</dt>
+              <dd>S1 Informatika</dd>
+            </div>
+            <div>
+              <dt>Kelas</dt>
+              <dd>IF-48-10</dd>
+            </div>
+          </dl>
+          <div class="member-contrib">
+            <div class="contrib-head">
+              <span>Kontribusi</span>
+              <span class="contrib-badge">100%</span>
+            </div>
+            <div class="contrib-bar"><span style="width:100%;"></span></div>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="member-top">
+            <div class="member-avatar">AP</div>
+            <span class="member-number">Anggota 2</span>
+          </div>
+          <h3 class="member-name">Arya Panji Dewanata</h3>
+          <dl class="member-details">
+            <div>
+              <dt>NIM</dt>
+              <dd><code>103012400254</code></dd>
+            </div>
+            <div>
+              <dt>Program Studi</dt>
+              <dd>S1 Informatika</dd>
+            </div>
+            <div>
+              <dt>Kelas</dt>
+              <dd>IF-48-10</dd>
+            </div>
+          </dl>
+          <div class="member-contrib">
+            <div class="contrib-head">
+              <span>Kontribusi</span>
+              <span class="contrib-badge">100%</span>
+            </div>
+            <div class="contrib-bar"><span style="width:100%;"></span></div>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="member-top">
+            <div class="member-avatar">RA</div>
+            <span class="member-number">Anggota 3</span>
+          </div>
+          <h3 class="member-name">Raihansya Abid Zhafran Ayyasy</h3>
+          <dl class="member-details">
+            <div>
+              <dt>NIM</dt>
+              <dd><code>103012400060</code></dd>
+            </div>
+            <div>
+              <dt>Program Studi</dt>
+              <dd>S1 Informatika</dd>
+            </div>
+            <div>
+              <dt>Kelas</dt>
+              <dd>IF-48-10</dd>
+            </div>
+          </dl>
+          <div class="member-contrib">
+            <div class="contrib-head">
+              <span>Kontribusi</span>
+              <span class="contrib-badge">100%</span>
+            </div>
+            <div class="contrib-bar"><span style="width:100%;"></span></div>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="member-top">
+            <div class="member-avatar">RR</div>
+            <span class="member-number">Anggota 4</span>
+          </div>
+          <h3 class="member-name">Raihan Abdur Rosyid</h3>
+          <dl class="member-details">
+            <div>
+              <dt>NIM</dt>
+              <dd><code>103012400274</code></dd>
+            </div>
+            <div>
+              <dt>Program Studi</dt>
+              <dd>S1 Informatika</dd>
+            </div>
+            <div>
+              <dt>Kelas</dt>
+              <dd>IF-48-10</dd>
+            </div>
+          </dl>
+          <div class="member-contrib">
+            <div class="contrib-head">
+              <span>Kontribusi</span>
+              <span class="contrib-badge">100%</span>
+            </div>
+            <div class="contrib-bar"><span style="width:100%;"></span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Rekap Kontribusi -->
+      <div class="section-header" style="margin-top:1.75rem;">
+        <h3>Rekap Kontribusi Anggota</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Lengkap</th>
+              <th>NIM</th>
+              <th>Program Studi</th>
+              <th>Kontribusi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Chandra Widhari Agung Kusuma</strong></td>
+              <td><code>103012400101</code></td>
+              <td>S1 Informatika</td>
+              <td><span class="status-badge status-Disetujui">100%</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Arya Panji Dewanata</strong></td>
+              <td><code>103012400254</code></td>
+              <td>S1 Informatika</td>
+              <td><span class="status-badge status-Disetujui">100%</span></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Raihansya Abid Zhafran Ayyasy</strong></td>
+              <td><code>103012400060</code></td>
+              <td>S1 Informatika</td>
+              <td><span class="status-badge status-Disetujui">100%</span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Raihan Abdur Rosyid</strong></td>
+              <td><code>103012400274</code></td>
+              <td>S1 Informatika</td>
+              <td><span class="status-badge status-Disetujui">100%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: LOGIN ==================== -->
     <section id="view-login" class="view-section">
       <div class="auth-card">
         <h2>Masuk ke AktivU</h2>
@@ -235,7 +491,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: REGISTER ==================== -->
+    <!-- ==================== VIEW 6: REGISTER ==================== -->
     <section id="view-register" class="view-section">
       <div class="auth-card">
         <h2>Daftar Akun Baru</h2>
@@ -278,7 +534,8 @@
 
   <footer class="footer">
     <div>
-      <strong>AktivU</strong> — Prototipe Akademik Kelompok SOKIN (IF-48-10) | Komputasi Awan &amp; Terdistribusi
+      <strong>AktivU</strong> — Prototipe Akademik <a href="#anggota" class="footer-link">Kelompok SOKIN (IF-48-10)</a>
+      | Komputasi Awan &amp; Terdistribusi
     </div>
     <div class="api-status">
       <span class="dot" id="api-dot"></span>
@@ -289,4 +546,5 @@
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>
 </body>
+
 </html>
